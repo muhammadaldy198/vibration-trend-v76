@@ -1,0 +1,4 @@
+import os, json; a, b=zip(*[x for x in zip(*json.load(open(os.environ.get('MAKEFUN_INPUT_DIR','/input')+'/'+os.listdir(os.environ.get('MAKEFUN_INPUT_DIR','/input'))[0])).values()) if x[1]>.2]);k= len(a)//6;n= [sorted(p)[k//2] for p in zip(*[iter(b)]*k)]
+i=n.index(max(n))*k+k//2
+while b[i]>n[1]*1.1: i-=1
+json.dump(dict(onset_time=None if a[-1]<a[0]+14 or max(n)<n[1]*1.1 else a[i], label='insufficient_data'if a[-1]<a[0]+14 else'no_change'if max(n)<n[1]*1.1 else'spike_recovery'if n[-1]<max(n)*.8 else'sustained_rise'if n[-1]>n[-2]*1.1 else'step_stable'), open(os.environ.get('MAKEFUN_OUTPUT_DIR','/output')+'/'+os.listdir(os.environ.get('MAKEFUN_INPUT_DIR','/input'))[0][:-2]+'out','w'))
